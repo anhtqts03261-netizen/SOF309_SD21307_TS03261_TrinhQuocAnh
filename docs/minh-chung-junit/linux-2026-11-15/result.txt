@@ -1,0 +1,6 @@
+JDK: Eclipse Temurin 21.0.13; Maven 3.9.9; Linux
+Command: mvn clean test -Dtest=*ControllerTest
+Tests run: 70, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+Finished: 2026-11-15T09:57:34Z
+Mocks: Servlet API and DAO. SQL Server/Tomcat/UI not executed.

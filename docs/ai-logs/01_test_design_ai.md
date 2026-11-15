@@ -11,3 +11,6 @@ Bạn là QA Lead. Dùng docs/SPECIFICATIONS.md của Smart Restaurant làm ng�
 Tạo SPECIFICATIONS.md, TEST_PLAN.md, TEST_CASES.md. Kiểm tra đăng nhập khách bằng phone; ADMIN đăng nhập bằng username; giới hạn cột phone 15 và tên bàn 50. Ghi rõ các thiếu sót validation cùng khả năng DAO bỏ qua lỗi.
 Sửa SQL thiếu dấu phẩy, bỏ lần thêm trùng IsActive và đoạn reset dữ liệu thử cuối file. Đồng bộ trạng thái form thêm bàn với controller/thống kê.
 Việc thực thi test, kiểm tra DB và rà soát kết quả của sinh viên còn cần thực hiện trên máy thật.
+
+## Cập nhật 15/11/2026
+Yêu cầu: chuyển Test Plan sang bảng phân công/lịch và Test Cases sang bảng chi tiết như mẫu tham khảo, nhưng dùng nghiệp vụ nhà hàng thực tế. Đầu ra: 100 ca gồm 70 unit và 30 UI; có mapping code, phân vùng/biên và phân biệt hiện trạng với yêu cầu đề xuất. Không sao chép số ca/kết quả PASS của dự án khác.

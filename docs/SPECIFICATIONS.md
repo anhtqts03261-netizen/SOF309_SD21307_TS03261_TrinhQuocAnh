@@ -21,3 +21,7 @@ URL dự kiến: http://localhost:8080/PRO230_Restaurant_Management. Kiểm tra 
 - Capacity chưa có giới hạn dương trong form và controller. Các ca 0/-1 là thăm dò yêu cầu nghiệp vụ, cần xác nhận với giảng viên.
 - DAO insert/update/delete hiện ghi lỗi ra console rồi bỏ qua ngoại lệ. Sau chuyển trang phải kiểm tra bản ghi thật trong database.
 - POST thiếu tham số đăng ký có thể gây NullPointerException tại isBlank. ID/capacity sai định dạng có thể gây NumberFormatException. Ghi đây là lỗi cần xử lý khi kiểm thử.
+
+## Phạm vi tự động tuần 2
+70 lượt test cho ClientRegisterController, ClientLoginController, LoginController và nhóm TableAdd/Table/TableEdit/TableDeleteController. DAO được mock nên không kiểm tra JPA/SQL. Test mật khẩu 7/8/9 ký tự của Restaurant đều được chuyển DAO theo mã hiện tại; không có quy tắc tối thiểu 8 như dự án Celine.
+Các giá trị vượt độ dài cột phải xác minh bằng UI/DB, không suy ra lưu thành công từ mock. Chi tiết rủi ro ở BUGS_TUAN2.md.
