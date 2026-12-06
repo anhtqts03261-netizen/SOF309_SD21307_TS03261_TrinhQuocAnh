@@ -1,3 +1,5 @@
+> **Nhà hàng Marcel — Trịnh Quốc Anh — Tuần 4:** [Cách chạy](docs/TUAN4_SELENIUM_TESTNG.md) · [Test Plan](docs/TEST_PLAN.md) · [Test Cases](docs/TEST_CASES.md) · [Phân biệt JUnit/TestNG/Selenium](docs/BAO_CAO_JUNIT_TESTNG_SELENIUM.md). JUnit: `mvn test`; đầy đủ khi web đã mở: `mvn -Pui verify`.
+
 # SOF309: KIỂM THỬ NÂNG CAO CÙNG AI
 > **Master Template Assignment dành cho Sinh viên FPT Polytechnic**  
 > Giảng viên hướng dẫn: **ThS. Trần Quang Bình (binhtq7 - Thầy Mười Giáo)**  

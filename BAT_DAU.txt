@@ -1,0 +1,15 @@
+﻿Nhà hàng Marcel — Trịnh Quốc Anh — TUẦN 4
+
+1. Import Eclipse bằng Existing Maven Projects, chọn JDK 21, Maven Update Project.
+2. Mở DB QLNHAHANG_SmartRestaurant đã có schema và cấu hình kết nối của dự án.
+3. Chạy database/TAO_TAI_KHOAN_TEST.sql trên DB thử; tạo admin/locked fixture (mật khẩu Admin123!).
+4. Mở Tomcat, kiểm tra http://localhost:8080/PRO230_Restaurant_Management/login.
+5. Nhấp CHAY_TUAN4.cmd, chọn 1 chạy tất cả; chọn 4 chỉ JUnit.
+6. Có 73 JUnit và 23 TestNG (gồm 12 Selenium + 11 HTTP).
+7. Xem report trong target/surefire-reports và target/failsafe-reports.
+
+Mở docs/BAO_CAO_JUNIT_TESTNG_SELENIUM.md để biết giải thích 3 công cụ cho thầy.
+Test Plan và Test Cases đã có bảng riêng, dữ liệu cụ thể và phương thức tương ứng.
+Demo số 5 cố ý fail; không thuộc suite nghiệm thu.
+DANG_GITHUB.cmd chỉ dùng khi muốn đăng mã; không tự chạy khi test.
+Chi tiết trạng thái thực thi: docs/minh-chung-tuan4/KET_QUA.md.

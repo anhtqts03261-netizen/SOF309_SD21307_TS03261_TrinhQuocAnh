@@ -1,0 +1,62 @@
+SOF309 — HƯỚNG DẪN GÓI BÀI TUẦN 1–6
+Sinh viên: Trịnh Quốc Anh (TS03261)
+Dự án: Smart Restaurant - Nhà hàng Marcel
+GitHub cá nhân: https://github.com/anhtqts03261-netizen/SOF309_SD21307_TS03261_TrinhQuocAnh
+
+GÓI NÀY CÓ GÌ?
+- Source web đầy đủ từ gói Tuần 4.
+- Các phần bổ sung Tuần 5–6: GitHub Actions, Chrome Headless CI, TestNG suite,
+  6 file nhật ký AI, gợi ý slide, thông tin repo cá nhân và script chạy/đẩy GitHub.
+- Giữ nguyên src/main và pom.xml của dự án gốc; không đổi giao diện web.
+
+1. MỞ DỰ ÁN TRONG ECLIPSE
+- Giải nén ZIP.
+- Eclipse → File → Import → Maven → Existing Maven Projects.
+- Chọn thư mục dự án bên trong vừa giải nén (thư mục có pom.xml) → Finish.
+- Chọn JDK 21 (các dự án dùng Java 17/21 theo cấu hình pom.xml).
+
+2. CHẠY JUNIT
+Trong thư mục chứa pom.xml, mở Terminal/Git Bash:
+    mvn -B test
+Hoặc Eclipse → chuột phải dự án → Run As → Maven build… → Goals: test.
+
+3. CHẠY CI HEADLESS TUẦN 5
+- Nhấp đúp CHAY_TUAN5_CI_LOCAL.cmd.
+- Bộ này chạy testng-ci.xml với Chrome Headless và tạo báo cáo tại target/.
+- LƯU Ý: CiHeadlessSmokeTest dùng một trang HTML giả lập chạy cục bộ trong bài test
+  để kiểm tra pipeline, Chrome Headless, TestNG, DataProvider, Groups và screenshot.
+  Nó không kết nối SQL Server/Tomcat và không thay thế kiểm thử web thật.
+
+4. KIỂM THỬ FRONTEND/BACKEND TRÊN WEB THẬT
+- Mở SQL Server và Tomcat, chạy ứng dụng tại:
+    http://localhost:8080/PRO230_Restaurant_Management
+- Kiểm tra trang web mở được trước khi chạy test.
+- Frontend:
+    mvn -B -Pui verify -Dtestng.suite=testng-frontend.xml -DbaseUrl=http://localhost:8080/PRO230_Restaurant_Management
+- Backend HTTP:
+    mvn -B -Pui verify -Dtestng.suite=testng-backend.xml -DbaseUrl=http://localhost:8080/PRO230_Restaurant_Management
+- Hoặc chạy bộ tuần 4 hiện có bằng CHAY_TUAN4.cmd (nếu dự án có file này).
+
+5. ĐẨY PHẦN TUẦN 5–6 LÊN GITHUB
+- Bảo đảm repo cá nhân đã có source và nội dung Tuần 1–4.
+- Nhấp đúp DANG_GITHUB.cmd.
+- Kiểm tra repo hiển thị trên màn hình, nhấn Enter để đồng ý; đăng nhập đúng tài khoản GitHub khi được yêu cầu.
+- Script chỉ cập nhật .github/, src/test/, docs/, database/ và testng*.xml;
+  không ghi đè src/main/ hoặc pom.xml.
+- Sau khi push, mở repo → tab Actions → xem workflow và tải Artifacts nếu có.
+
+6. CẨN THẬN VỚI DATABASE
+- Không chạy script SQL tạo lại database nếu đang có dữ liệu cần giữ.
+- Celine Closet: CELINE_CLOSET_DATABASE.sql có DROP/CREATE CelineClossetDB.
+- Sử Môn: DATABASE_SUMON_FULL.sql có DROP/CREATE SuMonDB.
+- MovieTicket: DATABASE_MOVIETICKET_FULL.sql có DROP/CREATE MovieTicketManagement.
+- Nhà hàng: DATABASE_PRO230.sql tạo QLNHAHANG_SmartRestaurant; TAO_TAI_KHOAN_TEST.sql
+  chỉ thêm tài khoản kiểm thử. Hãy sao lưu trước khi chạy script tạo database.
+
+7. MINH CHỨNG TUẦN 6
+- Sáu nhật ký AI ở docs/ai-logs/ (01 đến 06).
+- Gợi ý slide ở docs/GOI_Y_SLIDE_CANVA.md.
+- Thông tin tên/MSSV/repo ở docs/THANH_VIEN_VA_REPO.md.
+
+Ghi chú: ZIP đã được ghép và kiểm tra cấu trúc. Hãy chạy JUnit, CI Headless, frontend/backend
+trên chính máy bạn để tạo minh chứng thực tế; không ghi PASS cho các bài test chưa chạy.

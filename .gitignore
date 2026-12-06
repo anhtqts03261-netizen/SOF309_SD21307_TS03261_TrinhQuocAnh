@@ -40,3 +40,12 @@ SOF304*
 /HUONG_DAN_NHANH.md
 /DEMO_TRUOC_THAY.md
 /LINK_NOP_TUAN2.txt
+
+/target/
+/screenshots/
+/test-output/
+/CHAY_TUAN4.cmd
+/CHAY_TUAN4.ps1
+/DANG_GITHUB.cmd
+/DANG_GITHUB.ps1
+/BAT_DAU.txt
