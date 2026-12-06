@@ -1,48 +1,83 @@
-# KẾ HOẠCH KIỂM THỬ SMART RESTAURANT — 100 TEST CASES
+# TEST PLAN — NHÀ HÀNG MARCEL — TUẦN 4
 
-**Sinh viên:** Trịnh Quốc Anh — TS03261 — SD21307. Bản cập nhật ngày 15/11/2026.
-**Mục tiêu:** Hoàn thiện tài liệu Y2 và unit test Controller tuần 2 (Y3); chứng minh đăng ký, đăng nhập và CRUD bàn, phân biệt lỗi dữ liệu với lỗi môi trường.
-Lịch dưới đây là kế hoạch thực hiện/cập nhật, không phải xác nhận đã hoàn tất mọi hoạt động. Không gán công việc cho các bạn thuộc dự án Celine.
+Trịnh Quốc Anh · Cập nhật 02/12/2026. Mốc Tuần 4 của thầy: 23–29/11/2026; đây là bản bổ sung ngày 02/12, không ghi lùi ngày thực hiện.
 
-| Nhân lực | Thời hạn | Ngày bắt đầu | Ngày bàn giao | Phương thức | Phạm vi & nhiệm vụ chi tiết |
+## 1. Mục tiêu và phạm vi
+
+| Tầng | Công cụ | Số lượt | Nội dung xác nhận |
+|---|---|---|---|
+| Backend unit | JUnit 5 + Mockito | 70 | Controller đăng ký, đăng nhập, phân quyền, CRUD bàn nhà hàng; DAO giả lập |
+| Hỗ trợ framework | JUnit | 3 | Lưu ảnh, giữ lỗi gốc, bỏ qua ảnh khi không có browser; WebDriver mock |
+| Frontend thật | Selenium + TestNG | 12 | Đăng nhập nhiều bộ dữ liệu, đăng ký, HTML validation, thêm/đọc/sửa/xóa bàn nhà hàng |
+| Backend tích hợp thật | HTTP + TestNG | 11 | HTTP request không qua form, dữ liệu lưu rồi đăng nhập, lỗi đầu vào và quyền admin |
+
+Unit không chứng minh SQL thực thi đúng. HTTP kiểm tra lưu dữ liệu gián tiếp qua đăng nhập, chưa truy vấn SQL trực tiếp. Phạm vi này chưa bao phủ toàn bộ chức năng website, mọi màn hình/CSS, hiệu năng hoặc mọi đường tấn công bảo mật.
+
+## 2. Bảng kế hoạch thực hiện
+
+| Nhân lực | Thời hạn | Ngày bắt đầu | Ngày bàn giao | Phương thức | Phạm vi và công việc |
 |---|---|---|---|---|---|
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | Đọc mã, đối chiếu đặc tả | Rà soát servlet, DAO, entity, SQL và form; cập nhật SPECIFICATIONS; tách quy tắc hiện có với yêu cầu cần xác nhận. |
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | AI hỗ trợ + rà soát thủ công | Cập nhật Test Plan, bảng 100 Test Cases, phân vùng tương đương và giá trị biên; lưu AI log. |
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | JUnit 5, Mockito | 27 ca đăng ký UT_001–UT_027: bắt buộc, xác nhận, trùng dữ liệu, biên mật khẩu, ngoại lệ và form. |
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | JUnit 5, Mockito | 8 ca khách UT_028–UT_035 và 9 ca nhân sự UT_036–UT_044: đúng/sai, session, khóa tài khoản, 5 vai trò, vai trò lạ. |
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | JUnit 5, Mockito | 26 ca bàn UT_045–UT_070: thêm/xem/sửa/xóa, biên capacity, chặn SERVING, ID lỗi, các số đếm DAO. |
-| Trịnh Quốc Anh | 1 ngày | 15/11/2026 | 15/11/2026 | Eclipse, Tomcat, SQL Server | Chạy 30 ca UI_001–UI_030 trên DB thử; chụp kết quả, kiểm tra bản ghi, ghi lỗi. Chưa thực thi trong môi trường đóng gói. |
-| Trịnh Quốc Anh | Sau khi phát hiện lỗi | 15/11/2026 | Cập nhật theo kết quả thực tế | Theo dõi lỗi và hồi quy | Xác nhận quy tắc sức chứa/định dạng; tái hiện lỗi thiếu tham số, nuốt ngoại lệ DAO; sửa theo phê duyệt nhóm rồi chạy lại nhóm liên quan. |
-| Trịnh Quốc Anh | Sau kiểm tra | 15/11/2026 | 15/11/2026 | Maven, GitHub | Chạy bộ 70 test trên JDK 21, giữ report, đăng mã test và tài liệu; nộp link commit. Nếu chưa đủ UI thì ghi rõ phần chưa chạy. |
+| Trịnh Quốc Anh | 1 buổi | 02/12/2026 | 02/12/2026 | Đọc source/JSP/SQL | Xác định đúng URL, tên field, rule và dữ liệu thử của dự án |
+| Trịnh Quốc Anh | 1 buổi | 02/12/2026 | 02/12/2026 | JUnit + Mockito | Hồi quy 70 ca Controller, thêm 3 ca listener, định dạng code dễ trình bày |
+| Trịnh Quốc Anh | 1 buổi | 02/12/2026 | 02/12/2026 | Selenium + TestNG | DataProvider, groups smoke/regression, CRUD với dependsOnMethods, ảnh lỗi |
+| Trịnh Quốc Anh | 1 buổi | 02/12/2026 | 02/12/2026 | HTTP + TestNG | Kiểm tra server bằng POST/GET thật; assertion status/message/redirect |
+| Trịnh Quốc Anh | Khi máy có web | Sau khi Tomcat/DB mở | Sau lần chạy thật | Chrome + DB thử | Chạy đủ 23 lượt web, giữ report/ảnh, cập nhật Actual/Status |
+| Trịnh Quốc Anh | Sau khi có lỗi | Khi lỗi xuất hiện | Trước nộp | Retest + báo cáo | Phân biệt lỗi sản phẩm, dữ liệu và môi trường; sửa đúng nguyên nhân, giữ minh chứng |
 
-## Phạm vi và chiến lược
+## 3. Môi trường và dữ liệu
 
-| Phạm vi | Kỹ thuật | Tiêu chí đánh giá |
-|---|---|---|
-| Đăng ký khách | Phân vùng rỗng/trắng/hợp lệ/trùng/không khớp; độ dài 1,7,8,9,255,256,257 | Đối chiếu thông báo, số lần insert, entity và redirect. Không áp quy tắc mật khẩu Celine vào Restaurant. |
-| Đăng nhập | Phân vùng tài khoản đúng/sai/khóa/vai trò | Session và redirect phải đúng; kiểm tra filter riêng bằng UI. |
-| CRUD bàn | Biên -1,0,1,2 và giới hạn int; trạng thái EMPTY/RESERVED/SERVING | Kiểm tra argument DAO, model, redirect, không xóa SERVING. |
-| Ngoại lệ | assertThrows cho null đăng ký, ID/capacity không parse được | Ghi nhận hiện trạng; không diễn giải lỗi 500 là hành vi đạt nghiệp vụ. |
-| Timeout | @Timeout(2) mỗi test | Không treo quá 2 giây trong unit test; không phải cam kết hiệu năng website. |
-| UI/tích hợp | Thử form, URL trực tiếp, DB và khóa ngoại | Có bằng chứng trước/sau, đúng dữ liệu, thông báo rõ. |
+- JDK 21, Maven 3.9.9, Tomcat 11, SQL Server thử với database `QLNHAHANG_SmartRestaurant`.
+- JUnit 5.10.2, Mockito 5.14.2, TestNG 7.10.2, Selenium **4.54.0** (Maven Central có bộ DevTools v158), Chrome. Compiler theo pom.xml của dự án.
+- URL: `http://localhost:8080/PRO230_Restaurant_Management`. Maven tự tải thư viện và Selenium Manager hỗ trợ driver; không cần cài Selenium riêng.
+- Chrome mở lớn; tắt lưu mật khẩu và cảnh báo password manager trong profile test. `-Dheadless=true` để chạy ẩn; `-DstepDelayMs=300` để quan sát thao tác chậm hơn.
+- Thông số DB giữ theo project. Không dùng script khởi tạo để xóa DB đang có dữ liệu.
 
-Ngoài phạm vi tuần 2: Selenium end-to-end, TestNG, tải đồng thời, kiểm thử thanh toán/đặt bàn toàn hệ thống, bảo mật chuyên sâu. Không dùng số 1.181 ca hay 15 lỗi của mẫu làm kết quả dự án này.
+### Fixture cho đăng nhập
 
-## Môi trường và dữ liệu
-JDK 21, Maven 3.9.9, JUnit 5.10.2, Mockito 5.14.2, Surefire 3.2.5; Windows/Eclipse của sinh viên. Web dùng Tomcat phù hợp Servlet 6 và SQL Server QLNHAHANG_SmartRestaurant. Unit test không cần khởi động DB/Tomcat.
-Mỗi ca UI dùng phone/email hoặc tên bàn thử riêng; kiểm tra dữ liệu nền trước khi chạy; dọn đúng bản ghi thử khi hoàn tất. Không dùng tài khoản thật/DB đang phục vụ.
+Trên **DB thử đã có schema**, mở SSMS chạy `database/TAO_TAI_KHOAN_TEST.sql` một lần. Script chỉ INSERT khi username chưa tồn tại, không đổi mật khẩu/quyền của tài khoản có sẵn. Nếu tên qa_* đã bị thay dữ liệu, sửa fixture trong DB thử cho khớp.
 
-## Điều kiện bắt đầu, tạm dừng và kết thúc
+| Trường hợp | Username | Password | Trạng thái / expected |
+|---|---|---|---|
+| Đúng | qa_admin_w4 | Admin123! | Hoạt động, vào trang admin |
+| Sai mật khẩu | qa_admin_w4 | Wrong123! | Báo lỗi |
+| Chưa tồn tại | qa_unknown_w4 | Admin123! | Không tạo username này trong DB |
+| Bị khóa | qa_locked_w4 | Admin123! | Không hoạt động, báo bị khóa |
 
-| Loại | Điều kiện |
+Đăng ký sinh email/username/phone mới, giữ khách QA để đối chiếu; không tự xóa khách hoặc dữ liệu nhóm. CRUD chỉ dọn N/N_B do lượt đó tạo, dùng AfterClass(alwaysRun=true). Nếu web hỏng lúc dọn có thể còn bản ghi QA. Kiểm tra lại DB thử sau lần chạy.
+
+## 4. Cách thực thi
+
+| Lệnh | Phạm vi |
 |---|---|
-| Entry | Import Maven thành công; JDK 21; tải được dependencies; đọc đặc tả và hiểu các ca hiện trạng. UI cần DB thử, tài khoản phù hợp và web chạy. |
-| Suspension | Lỗi biên dịch/JDK/Mockito, thiếu DB cho UI, dữ liệu nền sai hoặc nguy cơ xóa nhầm dữ liệu; ghi nguyên nhân, chưa đánh dấu nghiệp vụ FAIL khi chỉ lỗi môi trường. |
-| Resume | Khắc phục môi trường/dữ liệu; chạy lại ca bị ảnh hưởng. |
-| Exit unit | 70 test, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS; lưu report. Không tính test mẫu tự viết authenticate. |
-| Exit UI | 30 ca đã có Actual Result, trạng thái và bằng chứng; lỗi nghiêm trọng được sửa hoặc ghi nhận rõ để giảng viên đánh giá. |
-| Exit nộp bài | SPECIFICATIONS, TEST_PLAN, TEST_CASES, test Java, AI log, report và link commit có thật; không khai PASS UI chưa chạy. |
+| `mvn test` | 73 JUnit; không cần web |
+| `mvn -Pui verify` | 73 JUnit + 23 lượt TestNG (frontend và HTTP) |
+| `mvn -Pui verify -Dtestng.suite=testng-frontend.xml` | 73 JUnit + 12 lượt frontend |
+| `mvn -Pui verify -Dtestng.suite=testng-backend.xml` | 73 JUnit + 11 lượt HTTP |
+| `mvn -Pui verify -Dtestng.suite=testng-smoke.xml` | JUnit + nhóm smoke TestNG |
+| `mvn -Pui verify -Dtestng.suite=testng-demo-fail.xml` | JUnit + 1 ca cố ý failure để trình diễn ảnh lỗi |
 
-## Quản lý lỗi và bằng chứng
-Mỗi lỗi ghi ID, ca liên quan, dữ liệu, bước tái hiện, mong đợi, thực tế, ảnh/log, mức độ, người xử lý và kết quả retest. Tham khảo BUGS_TUAN2.md; chưa ấn định số lỗi hoàn tất.
-Maven ghi target/surefire-reports; CMD đăng chỉ chép báo cáo text sang docs/minh-chung-junit/windows-latest. Bộ hồ sơ giữ kết quả Linux riêng, không thay cho lần chạy Windows của Quốc Anh.
+Thêm `-DbaseUrl=URL_THỰC_TẾ`. Không chạy cờ skipTests hoặc dryrun khi nghiệm thu. Surefire dùng JUnit provider; Failsafe dùng TestNG provider. SampleControllerTest của template được giữ tham khảo và loại khỏi số nghiệp vụ.
+
+Từng lớp UI dùng một Chrome. Login xóa cookie giữa các bộ dữ liệu. Suite chạy tuần tự. Luồng CRUD thêm → đọc → sửa → xóa; Celine còn kiểm tra ẩn/hiện. Nếu ca trước fail, ca sau SKIP theo dependency. Demo không nằm trong suite chính.
+
+## 5. Tiêu chí vào, dừng và kết thúc
+
+| Mốc | Điều kiện |
+|---|---|
+| Entry | /login mở được; DB thử đúng schema; fixture đúng; có JDK 21, Chrome, Internet lần đầu |
+| Tạm dừng | Sai URL/context, DB không kết nối, tài khoản fixture sai, browser/driver không mở; giữ log và sửa môi trường |
+| Exit unit | 73 lượt thực thi; 0 failures/errors/skipped |
+| Exit web | 23 lượt thực thi trên đúng web; 0 failures/errors/skipped; cập nhật bảng Actual/Status |
+| Listener | UI failure có ảnh PNG thật trong screenshots/ khi driver còn hoạt động; HTTP failure có trace/report |
+| Minh chứng | JUnit: target/surefire-reports; TestNG: target/failsafe-reports; ảnh Chrome khi lỗi; commit đang trình bày |
+| Demo | 1 assertion cố ý sai → failure; ảnh và report ghi nhãn demo, không báo thành bug website |
+
+## 6. Kết quả và quản lý lỗi
+
+Đã biên dịch và chạy 73 JUnit; chi tiết ở [KET_QUA.md](minh-chung-tuan4/KET_QUA.md). Dry-run chỉ kiểm tra provider, DataProvider và cấu hình suite; kết quả xanh của dry-run không phải PASS chức năng. Cần chạy web thật trên máy nhóm/bạn.
+
+| Bug ID | Test ID / method | Dữ liệu và bước tái hiện | Mong đợi | Thực tế | Mức độ | Retest | Bằng chứng |
+|---|---|---|---|---|---|---|---|
+| Điền khi phát hiện | Theo TEST_CASES | Chép dữ liệu cụ thể của invocation | Theo đặc tả | URL/response/trace | Theo ảnh hưởng | Chưa chạy / đạt / chưa đạt | Report + ảnh nếu UI |
+
+Đã sửa lỗi trình bày: LoginController có gán request.error nhưng login.jsp gốc chưa hiện thông báo. Bổ sung alert có c:out để Selenium/người dùng đọc được lỗi đăng nhập.
